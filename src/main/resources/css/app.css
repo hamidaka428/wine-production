@@ -1,0 +1,16 @@
+/* Общ стил на приложението. Студент Б го развива в седмица 2. */
+.root-pane {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #faf8f5;
+}
+
+.title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5a1a2b;
+}
+
+.subtitle {
+    -fx-text-fill: #6b6b6b;
+}

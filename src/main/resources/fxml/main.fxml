@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Временен главен прозорец. В седмица 2 Студент Б го заменя с меню по роли. -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="root-pane">
+    <center>
+        <VBox alignment="CENTER" spacing="8">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            <Label text="Производство на вина" styleClass="title"/>
+            <Label text="Вариант 08 · проектът е настроен" styleClass="subtitle"/>
+        </VBox>
+    </center>
+</BorderPane>
