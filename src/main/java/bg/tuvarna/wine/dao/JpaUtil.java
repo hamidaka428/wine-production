@@ -14,12 +14,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
-/**
- * Един EntityManagerFactory за цялото приложение (Singleton).
- *
- * Данните за връзка се четат от файла db.properties в папката, от която се
- * стартира приложението. Файлът НЕ е в git — копирайте db.properties.example.
- */
 public final class JpaUtil {
 
     private static final Logger LOG = LogManager.getLogger(JpaUtil.class);

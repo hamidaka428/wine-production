@@ -1,15 +1,5 @@
 #!/usr/bin/env bash
-# =====================================================================
-# Създава в GitHub етикетите, milestones (Седмица 1..9) и всички задачи
-# от плана, разпределени между Студент А и Студент Б.
-#
-# Нужно: GitHub CLI (https://cli.github.com), влезли сте с `gh auth login`,
-# и сте в папката на клонираното репо. Пуска се ВЕДНЪЖ:
-#
-#   STUDENT_A=github-user-na-A STUDENT_B=github-user-na-B ./scripts/create-issues.sh
-#
-# Работи и в Git Bash на Windows.
-# =====================================================================
+
 set -euo pipefail
 
 : "${STUDENT_A:?Задайте STUDENT_A=<GitHub потребител на Студент А>}"
@@ -18,15 +8,13 @@ set -euo pipefail
 REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 echo "Репо: $REPO"
 
-# --- Етикети -----------------------------------------------------------
 gh label create student-a --color 1f6feb --description "Студент А: склад, справки, известия" --force
 gh label create student-b --color e8590c --description "Студент Б: потребители, производство, бутилиране" --force
 gh label create shared    --color 8b949e --description "Заедно" --force
 gh label create docs      --color 0e8a16 --description "Документация" --force
 gh label create bonus     --color d4a72c --description "Бонус точка" --force
 
-# --- Milestones (краят на всяка седмица) ------------------------------
-milestone() { # $1 заглавие, $2 краен срок YYYY-MM-DD
+milestone() {
   gh api "repos/$REPO/milestones" -f title="$1" -f due_on="$2T21:00:00Z" >/dev/null 2>&1 \
     && echo "milestone: $1" || echo "milestone вече съществува: $1"
 }
@@ -40,8 +28,6 @@ milestone "Седмица 7" 2027-01-17
 milestone "Седмица 8" 2027-01-24
 milestone "Седмица 9" 2027-01-31
 
-# --- Задачи --------------------------------------------------------------
-# issue <заглавие> <milestone> <етикети> <assignee(s)> <описание>
 issue() {
   gh issue create --title "$1" --milestone "$2" --label "$3" --assignee "$4" --body "$5" >/dev/null
   echo "issue: $1"
@@ -50,7 +36,6 @@ A=$STUDENT_A
 B=$STUDENT_B
 AB="$STUDENT_A,$STUDENT_B"
 
-# Седмица 1
 issue "Анализ: роли, права, функционални изисквания" "Седмица 1" "shared,docs" "$AB" \
 "Прегледайте и одобрете раздели 1–3 от документа с анализа.
 - [ ] Ролите и матрицата с права
@@ -69,7 +54,6 @@ issue "Стартово репо, CI и локална база" "Седмица
 - [ ] GitHub Actions минава зелено
 - [ ] Защита на клона main: само през PR с 1 одобрение"
 
-# Седмица 2
 issue "GenericDao и интеграционен тест с H2" "Седмица 2" "student-a" "$A" \
 "- [ ] GenericDao<T>: findById, findAll, save, update, delete
 - [ ] Помощен метод за транзакция (inTransaction)
@@ -90,7 +74,6 @@ issue "Документация: технологии, архитектура, �
 - [ ] Архитектурен модел и структура на проекта
 - [ ] Дефиниция на модулите"
 
-# Седмица 3
 issue "ФИ-05, ФИ-06 Сортове грозде" "Седмица 3" "student-a" "$A" \
 "- [ ] Ентитет GrapeVariety (WHITE/RED, добив л/kg, минимум)
 - [ ] DAO, service с валидации, екран
@@ -104,7 +87,6 @@ issue "ФИ-02…ФИ-04 Създаване на оператори и дома�
 - [ ] Създаване, деактивиране; уникално потребителско име
 - [ ] JUnit тестове"
 
-# Седмица 4
 issue "ФИ-08, ФИ-09 Видове бутилки и приход" "Седмица 4" "student-a" "$A" \
 "- [ ] Ентитети BottleType, BottleMovement
 - [ ] BottleStockService.receive() и consume(); екрани; тестове"
@@ -115,7 +97,6 @@ issue "ФИ-11, ФИ-12 Вина и рецепти" "Седмица 4" "student-
 - [ ] Валидация: поне един сорт, сума на дяловете = 100%
 - [ ] Екран; JUnit тестове"
 
-# Седмица 5
 issue "ФИ-20…ФИ-22 Известия" "Седмица 5" "student-a" "$A" \
 "- [ ] StockListener (Observer) — извиква се след всяко движение
 - [ ] Проверка при старт и по график (ScheduledExecutorService)
@@ -128,7 +109,6 @@ issue "ФИ-13, ФИ-14 Производство на партида" "Седм�
 issue "Class диаграма" "Седмица 5" "student-b,docs" "$B" \
 "- [ ] docs/class-diagram.drawio — модел, DAO, service"
 
-# Седмица 6–7
 issue "ФИ-17…ФИ-19 Справки за период" "Седмица 7" "student-a" "$A" \
 "- [ ] ReportDao със заявките от db/reports.sql
 - [ ] Екран: избор на период и вид справка, таблица
@@ -149,7 +129,6 @@ issue "Sequence диаграми — модули на Б" "Седмица 7" "s
 - [ ] Производство
 - [ ] Бутилиране"
 
-# Седмица 8–9
 issue "Интеграционни и функционални тестове" "Седмица 8" "shared" "$AB" \
 "- [ ] Целият път: приход → производство → бутилиране → справка
 - [ ] Функционални тестове по ФИ-01…ФИ-23 (таблица с резултати)"

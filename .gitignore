@@ -1,7 +1,5 @@
-# Maven
 target/
 
-# IntelliJ / Eclipse / VS Code
 .idea/
 *.iml
 out/
@@ -10,13 +8,10 @@ out/
 .settings/
 .vscode/
 
-# Логове
 logs/
 *.log
 
-# Локални настройки — НЕ се качват (паролата за базата)
 db.properties
 
-# OS
 .DS_Store
 Thumbs.db

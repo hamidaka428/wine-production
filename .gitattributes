@@ -1,4 +1,3 @@
-# Еднакви краища на редовете за Windows и macOS/Linux — по-малко фалшиви конфликти
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary
