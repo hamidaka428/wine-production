@@ -26,7 +26,6 @@
     </properties>
 
     <dependencies>
-        <!-- GUI -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -38,7 +37,6 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- База данни: JPA (Hibernate) + PostgreSQL -->
         <dependency>
             <groupId>org.hibernate.orm</groupId>
             <artifactId>hibernate-core</artifactId>
@@ -50,7 +48,6 @@
             <version>${postgresql.version}</version>
         </dependency>
 
-        <!-- Логване: Log4j 2 -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
@@ -62,14 +59,12 @@
             <version>${log4j.version}</version>
         </dependency>
 
-        <!-- Пароли -->
         <dependency>
             <groupId>org.mindrot</groupId>
             <artifactId>jbcrypt</artifactId>
             <version>${jbcrypt.version}</version>
         </dependency>
 
-        <!-- Тестове -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -102,7 +97,6 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
             </plugin>
-            <!-- mvn javafx:run -->
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>

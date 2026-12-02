@@ -9,10 +9,6 @@ import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * JavaFX приложението. Засега отваря празен главен прозорец и проверява
- * връзката с базата. Входът (login) и навигацията се добавят в седмица 2.
- */
 public class MainApp extends Application {
 
     private static final Logger LOG = LogManager.getLogger(MainApp.class);
