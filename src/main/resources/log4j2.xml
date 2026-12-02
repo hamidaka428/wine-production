@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Log4j 2: конзола + файл logs/wine.log (нов файл всеки ден, пазят се 14) -->
 <Configuration status="WARN">
     <Properties>
         <Property name="pattern">%d{yyyy-MM-dd HH:mm:ss} %-5level [%t] %logger{1} - %msg%n</Property>
@@ -20,12 +19,10 @@
     </Appenders>
 
     <Loggers>
-        <!-- Нашият код -->
         <Logger name="bg.tuvarna.wine" level="debug" additivity="false">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="File"/>
         </Logger>
-        <!-- Hibernate е многословен — само предупреждения -->
         <Logger name="org.hibernate" level="warn"/>
 
         <Root level="info">
