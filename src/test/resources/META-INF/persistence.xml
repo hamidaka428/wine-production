@@ -7,6 +7,7 @@
     <persistence-unit name="testPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>bg.tuvarna.wine.dao.TestItem</class>
+        <class>bg.tuvarna.wine.model.AppUser</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 
         <properties>
