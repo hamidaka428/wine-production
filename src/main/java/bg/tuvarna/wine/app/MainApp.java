@@ -1,9 +1,9 @@
 package bg.tuvarna.wine.app;
 
 import bg.tuvarna.wine.dao.JpaUtil;
+import jakarta.persistence.EntityManagerFactory;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
+import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
@@ -14,23 +14,12 @@ public class MainApp extends Application {
     private static final Logger LOG = LogManager.getLogger(MainApp.class);
 
     @Override
-    public void start(Stage stage) throws Exception {
+    public void start(Stage stage) {
         LOG.info("Стартиране на приложението");
 
-        FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("/fxml/main.fxml"));
-        Scene scene = new Scene(loader.load(), 900, 600);
-        scene.getStylesheets().add(MainApp.class.getResource("/css/app.css").toExternalForm());
-
-        stage.setTitle("Производство на вина");
-        stage.setScene(scene);
-        stage.show();
-
-        checkDatabase();
-    }
-
-    private void checkDatabase() {
+        EntityManagerFactory emf;
         try {
-            JpaUtil.getEntityManagerFactory();
+            emf = JpaUtil.getEntityManagerFactory();
             LOG.info("Връзката с базата е успешна");
         } catch (RuntimeException e) {
             LOG.error("Няма връзка с базата", e);
@@ -38,7 +27,13 @@ public class MainApp extends Application {
             alert.setHeaderText("Няма връзка с базата данни");
             alert.setContentText("Проверете db.properties и дали PostgreSQL работи.\n" + e.getMessage());
             alert.showAndWait();
+            Platform.exit();
+            return;
         }
+
+        AppContext context = new AppContext(emf);
+        context.setStage(stage);
+        context.showLogin();
     }
 
     @Override

@@ -13,3 +13,11 @@
 .subtitle {
     -fx-text-fill: #6b6b6b;
 }
+
+.error {
+    -fx-text-fill: #b00020;
+}
+
+.top-bar {
+    -fx-background-color: #f0ebe4;
+}

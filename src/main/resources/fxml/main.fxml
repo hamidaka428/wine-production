@@ -1,18 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="root-pane">
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="bg.tuvarna.wine.ui.controller.MainController"
+            styleClass="root-pane">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="top-bar">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <Label fx:id="welcomeLabel"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Изход" onAction="#onLogout"/>
+        </HBox>
+    </top>
     <center>
         <VBox alignment="CENTER" spacing="8">
-            <padding>
-                <Insets top="24" right="24" bottom="24" left="24"/>
-            </padding>
             <Label text="Производство на вина" styleClass="title"/>
-            <Label text="Вариант 08 · проектът е настроен" styleClass="subtitle"/>
+            <Label fx:id="roleLabel" styleClass="subtitle"/>
         </VBox>
     </center>
 </BorderPane>
