@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bg.tuvarna.wine.ui.controller.UserController"
+      spacing="12">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Потребители" styleClass="section-title"/>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="usernameColumn" text="Потребителско име" prefWidth="180"/>
+            <TableColumn fx:id="fullNameColumn" text="Име" prefWidth="220"/>
+            <TableColumn fx:id="roleColumn" text="Роля" prefWidth="140"/>
+            <TableColumn fx:id="activeColumn" text="Активен" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="8">
+        <Button text="Деактивирай" onAction="#onDeactivate"/>
+        <Button text="Активирай" onAction="#onActivate"/>
+    </HBox>
+
+    <Label text="Нов потребител" styleClass="section-title"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="usernameField" promptText="Потребителско име" prefWidth="150"/>
+        <PasswordField fx:id="passwordField" promptText="Парола" prefWidth="120"/>
+        <TextField fx:id="fullNameField" promptText="Име и фамилия" prefWidth="170"/>
+        <ComboBox fx:id="roleBox" promptText="Роля" prefWidth="120"/>
+        <Button text="Създай" defaultButton="true" onAction="#onCreate"/>
+    </HBox>
+
+    <Label fx:id="messageLabel" wrapText="true"/>
+</VBox>
