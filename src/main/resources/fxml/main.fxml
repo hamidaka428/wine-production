@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
@@ -21,10 +22,19 @@
             <Button text="Изход" onAction="#onLogout"/>
         </HBox>
     </top>
-    <center>
-        <VBox alignment="CENTER" spacing="8">
-            <Label text="Производство на вина" styleClass="title"/>
-            <Label fx:id="roleLabel" styleClass="subtitle"/>
+    <left>
+        <VBox fx:id="menuBox" spacing="6" prefWidth="200" styleClass="side-menu">
+            <padding>
+                <Insets top="16" right="12" bottom="16" left="12"/>
+            </padding>
         </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea">
+            <VBox alignment="CENTER" spacing="8">
+                <Label text="Производство на вина" styleClass="title"/>
+                <Label fx:id="roleLabel" styleClass="subtitle"/>
+            </VBox>
+        </StackPane>
     </center>
 </BorderPane>

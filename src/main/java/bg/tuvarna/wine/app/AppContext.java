@@ -21,8 +21,7 @@ public class AppContext {
     private Stage stage;
 
     public AppContext(EntityManagerFactory emf) {
-        UserDao userDao = new UserDao(emf);
-        this.authService = new AuthService(userDao, currentUser);
+        this.authService = new AuthService(new UserDao(emf), currentUser);
     }
 
     public AuthService authService() {
@@ -42,23 +41,30 @@ public class AppContext {
     }
 
     public void showMain() {
-        show("/fxml/main.fxml", "Производство на вина", 900, 600);
+        show("/fxml/main.fxml", "Производство на вина", 1000, 650);
     }
 
-    private void show(String fxml, String title, double width, double height) {
+    public boolean hasView(String fxml) {
+        return AppContext.class.getResource(fxml) != null;
+    }
+
+    public Parent loadView(String fxml) {
         FXMLLoader loader = new FXMLLoader(AppContext.class.getResource(fxml));
         loader.setControllerFactory(this::createController);
         try {
-            Parent root = loader.load();
-            Scene scene = new Scene(root, width, height);
-            scene.getStylesheets().add(AppContext.class.getResource("/css/app.css").toExternalForm());
-            stage.setTitle(title);
-            stage.setScene(scene);
-            stage.centerOnScreen();
-            stage.show();
+            return loader.load();
         } catch (IOException e) {
             throw new UncheckedIOException("Не може да се зареди " + fxml, e);
         }
+    }
+
+    private void show(String fxml, String title, double width, double height) {
+        Scene scene = new Scene(loadView(fxml), width, height);
+        scene.getStylesheets().add(AppContext.class.getResource("/css/app.css").toExternalForm());
+        stage.setTitle(title);
+        stage.setScene(scene);
+        stage.centerOnScreen();
+        stage.show();
     }
 
     private Object createController(Class<?> type) {
