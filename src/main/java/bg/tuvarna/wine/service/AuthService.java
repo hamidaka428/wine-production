@@ -13,6 +13,7 @@ public class AuthService {
     private final UserDao userDao;
     private final CurrentUser currentUser;
 
+
     public AuthService(UserDao userDao, CurrentUser currentUser) {
         this.userDao = userDao;
         this.currentUser = currentUser;

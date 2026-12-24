@@ -5,6 +5,8 @@ import bg.tuvarna.wine.service.AuthService;
 import bg.tuvarna.wine.service.CurrentUser;
 import bg.tuvarna.wine.ui.controller.LoginController;
 import bg.tuvarna.wine.ui.controller.MainController;
+import bg.tuvarna.wine.service.UserService;
+import bg.tuvarna.wine.ui.controller.UserController;
 import jakarta.persistence.EntityManagerFactory;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -18,10 +20,13 @@ public class AppContext {
 
     private final CurrentUser currentUser = new CurrentUser();
     private final AuthService authService;
+    private final UserService userService;
     private Stage stage;
 
     public AppContext(EntityManagerFactory emf) {
-        this.authService = new AuthService(new UserDao(emf), currentUser);
+        UserDao userDao = new UserDao(emf);
+        this.authService = new AuthService(userDao, currentUser);
+        this.userService = new UserService(userDao, currentUser);
     }
 
     public AuthService authService() {
@@ -73,6 +78,9 @@ public class AppContext {
         }
         if (type == MainController.class) {
             return new MainController(this);
+        }
+        if (type == UserController.class) {
+            return new UserController(userService);
         }
         throw new IllegalArgumentException("Непознат контролер: " + type.getName());
     }
