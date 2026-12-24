@@ -12,6 +12,11 @@ import bg.tuvarna.wine.dao.WineTypeDao;
 import bg.tuvarna.wine.service.GrapeVarietyService;
 import bg.tuvarna.wine.service.WineTypeService;
 import bg.tuvarna.wine.ui.controller.WineController;
+import bg.tuvarna.wine.dao.GrapeMovementDao;
+import bg.tuvarna.wine.dao.ProductionBatchDao;
+import bg.tuvarna.wine.service.GrapeStockService;
+import bg.tuvarna.wine.service.ProductionService;
+import bg.tuvarna.wine.ui.controller.ProductionController;
 import jakarta.persistence.EntityManagerFactory;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -28,6 +33,8 @@ public class AppContext {
     private final UserService userService;
     private final GrapeVarietyService grapeVarietyService;
     private final WineTypeService wineTypeService;
+    private final GrapeStockService grapeStockService;
+    private final ProductionService productionService;
     private Stage stage;
 
     public AppContext(EntityManagerFactory emf) {
@@ -36,6 +43,8 @@ public class AppContext {
         this.userService = new UserService(userDao, currentUser);
         this.grapeVarietyService = new GrapeVarietyService(new GrapeVarietyDao(emf));
         this.wineTypeService = new WineTypeService(new WineTypeDao(emf), currentUser);
+        this.grapeStockService = new GrapeStockService(new GrapeMovementDao(emf), currentUser);
+        this.productionService = new ProductionService(new ProductionBatchDao(emf), grapeStockService, currentUser);
     }
 
     public AuthService authService() {
@@ -93,6 +102,9 @@ public class AppContext {
         }
         if (type == WineController.class) {
             return new WineController(wineTypeService, grapeVarietyService);
+        }
+        if (type == ProductionController.class) {
+            return new ProductionController(productionService, wineTypeService);
         }
         throw new IllegalArgumentException("Непознат контролер: " + type.getName());
     }
