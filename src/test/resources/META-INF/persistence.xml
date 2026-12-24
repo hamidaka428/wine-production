@@ -9,6 +9,7 @@
         <class>bg.tuvarna.wine.dao.TestItem</class>
         <class>bg.tuvarna.wine.model.AppUser</class>
         <class>bg.tuvarna.wine.model.GrapeVariety</class>
+        <class>bg.tuvarna.wine.model.GrapeMovement</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 
         <properties>
