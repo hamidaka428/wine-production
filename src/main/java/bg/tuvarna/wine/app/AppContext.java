@@ -7,6 +7,11 @@ import bg.tuvarna.wine.ui.controller.LoginController;
 import bg.tuvarna.wine.ui.controller.MainController;
 import bg.tuvarna.wine.service.UserService;
 import bg.tuvarna.wine.ui.controller.UserController;
+import bg.tuvarna.wine.dao.GrapeVarietyDao;
+import bg.tuvarna.wine.dao.WineTypeDao;
+import bg.tuvarna.wine.service.GrapeVarietyService;
+import bg.tuvarna.wine.service.WineTypeService;
+import bg.tuvarna.wine.ui.controller.WineController;
 import jakarta.persistence.EntityManagerFactory;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -21,12 +26,16 @@ public class AppContext {
     private final CurrentUser currentUser = new CurrentUser();
     private final AuthService authService;
     private final UserService userService;
+    private final GrapeVarietyService grapeVarietyService;
+    private final WineTypeService wineTypeService;
     private Stage stage;
 
     public AppContext(EntityManagerFactory emf) {
         UserDao userDao = new UserDao(emf);
         this.authService = new AuthService(userDao, currentUser);
         this.userService = new UserService(userDao, currentUser);
+        this.grapeVarietyService = new GrapeVarietyService(new GrapeVarietyDao(emf));
+        this.wineTypeService = new WineTypeService(new WineTypeDao(emf), currentUser);
     }
 
     public AuthService authService() {
@@ -81,6 +90,9 @@ public class AppContext {
         }
         if (type == UserController.class) {
             return new UserController(userService);
+        }
+        if (type == WineController.class) {
+            return new WineController(wineTypeService, grapeVarietyService);
         }
         throw new IllegalArgumentException("Непознат контролер: " + type.getName());
     }

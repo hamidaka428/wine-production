@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bg.tuvarna.wine.ui.controller.WineController"
+      spacing="10">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Вина и рецепти" styleClass="section-title"/>
+
+    <TableView fx:id="wineTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Вино" prefWidth="180"/>
+            <TableColumn fx:id="recipeColumn" text="Рецепта" prefWidth="320"/>
+            <TableColumn fx:id="descriptionColumn" text="Описание" prefWidth="230"/>
+        </columns>
+    </TableView>
+
+    <Label text="Ново вино" styleClass="section-title"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="nameField" promptText="Име на виното" prefWidth="200"/>
+        <TextField fx:id="descriptionField" promptText="Описание (по желание)" HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <ComboBox fx:id="varietyBox" promptText="Сорт грозде" prefWidth="200"/>
+        <TextField fx:id="shareField" promptText="Дял, %" prefWidth="90"/>
+        <Button text="Добави сорт" onAction="#onAddVariety"/>
+        <Button text="Премахни избрания" onAction="#onRemoveVariety"/>
+        <Label fx:id="totalLabel"/>
+    </HBox>
+
+    <TableView fx:id="recipeTable" prefHeight="130" minHeight="130">
+        <columns>
+            <TableColumn fx:id="varietyColumn" text="Сорт в рецептата" prefWidth="220"/>
+            <TableColumn fx:id="shareColumn" text="Дял" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="Запази виното" onAction="#onSave"/>
+        <Label fx:id="messageLabel" wrapText="true"/>
+    </HBox>
+</VBox>
