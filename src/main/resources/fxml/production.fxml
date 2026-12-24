@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bg.tuvarna.wine.ui.controller.ProductionController"
+      spacing="10">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Нова партида" styleClass="section-title"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <ComboBox fx:id="wineBox" promptText="Вино" prefWidth="220"/>
+        <TextField fx:id="litersField" promptText="Литри" prefWidth="110"/>
+        <Button text="Изчисли гроздето" onAction="#onCalculate"/>
+        <Button text="Произведи" onAction="#onProduce"/>
+    </HBox>
+
+    <TableView fx:id="grapeTable" prefHeight="150" minHeight="150">
+        <columns>
+            <TableColumn fx:id="varietyColumn" text="Сорт" prefWidth="200"/>
+            <TableColumn fx:id="requiredColumn" text="Нужни, kg" prefWidth="130"/>
+            <TableColumn fx:id="availableColumn" text="Налични, kg" prefWidth="130"/>
+            <TableColumn fx:id="statusColumn" text="Състояние" prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+    <Label text="Произведени партиди" styleClass="section-title"/>
+    <TableView fx:id="batchTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="numberColumn" text="№" prefWidth="60"/>
+            <TableColumn fx:id="wineColumn" text="Вино" prefWidth="220"/>
+            <TableColumn fx:id="litersColumn" text="Литри" prefWidth="100"/>
+            <TableColumn fx:id="dateColumn" text="Дата" prefWidth="150"/>
+            <TableColumn fx:id="userColumn" text="Оператор" prefWidth="190"/>
+        </columns>
+    </TableView>
+</VBox>
