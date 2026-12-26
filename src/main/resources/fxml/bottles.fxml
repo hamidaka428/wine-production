@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bg.tuvarna.wine.ui.controller.BottleController"
+      spacing="10">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Приход на бутилки" styleClass="section-title"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <ComboBox fx:id="typeBox" promptText="Вид бутилка" prefWidth="160"/>
+        <TextField fx:id="countField" promptText="Брой" prefWidth="110"/>
+        <Button text="Приеми" onAction="#onReceive"/>
+    </HBox>
+
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+    <Label text="Налични бутилки" styleClass="section-title"/>
+    <TableView fx:id="bottleTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="typeColumn" text="Вид" prefWidth="160"/>
+            <TableColumn fx:id="stockColumn" text="Налични, бр." prefWidth="140"/>
+            <TableColumn fx:id="minColumn" text="Минимум, бр." prefWidth="140"/>
+        </columns>
+    </TableView>
+</VBox>
