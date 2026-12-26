@@ -21,6 +21,8 @@ import bg.tuvarna.wine.dao.BottleMovementDao;
 import bg.tuvarna.wine.dao.BottleTypeDao;
 import bg.tuvarna.wine.service.BottleStockService;
 import bg.tuvarna.wine.ui.controller.BottleController;
+import bg.tuvarna.wine.ui.controller.GrapeIntakeController;
+import bg.tuvarna.wine.ui.controller.GrapeVarietyController;
 import jakarta.persistence.EntityManagerFactory;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -116,6 +118,12 @@ public class AppContext {
         }
         if (type == BottleController.class) {
             return new BottleController(bottleStockService);
+        }
+        if (type == GrapeVarietyController.class) {
+            return new GrapeVarietyController(grapeVarietyService);
+        }
+        if (type == GrapeIntakeController.class) {
+            return new GrapeIntakeController(grapeStockService, grapeVarietyService);
         }
         throw new IllegalArgumentException("Непознат контролер: " + type.getName());
     }
