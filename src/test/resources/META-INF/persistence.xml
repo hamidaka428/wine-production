@@ -10,6 +10,8 @@
         <class>bg.tuvarna.wine.model.AppUser</class>
         <class>bg.tuvarna.wine.model.GrapeVariety</class>
         <class>bg.tuvarna.wine.model.GrapeMovement</class>
+        <class>bg.tuvarna.wine.model.BottleType</class>
+        <class>bg.tuvarna.wine.model.BottleMovement</class>
         <class>bg.tuvarna.wine.model.RecipeItem</class>
         <class>bg.tuvarna.wine.model.WineType</class>
         <class>bg.tuvarna.wine.model.ProductionBatch</class>
