@@ -23,6 +23,8 @@ import bg.tuvarna.wine.service.BottleStockService;
 import bg.tuvarna.wine.ui.controller.BottleController;
 import bg.tuvarna.wine.ui.controller.GrapeIntakeController;
 import bg.tuvarna.wine.ui.controller.GrapeVarietyController;
+import bg.tuvarna.wine.service.MinimumService;
+import bg.tuvarna.wine.ui.controller.MinimumController;
 import jakarta.persistence.EntityManagerFactory;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -42,8 +44,8 @@ public class AppContext {
     private final GrapeStockService grapeStockService;
     private final ProductionService productionService;
     private Stage stage;
-
     private final BottleStockService bottleStockService;
+    private final MinimumService minimumService;
 
     public AppContext(EntityManagerFactory emf) {
         UserDao userDao = new UserDao(emf);
@@ -55,6 +57,8 @@ public class AppContext {
         this.productionService = new ProductionService(new ProductionBatchDao(emf), grapeStockService, currentUser);
         this.bottleStockService = new BottleStockService(
                 new BottleTypeDao(emf), new BottleMovementDao(emf), currentUser);
+        this.minimumService = new MinimumService(
+                new GrapeVarietyDao(emf), new BottleTypeDao(emf), currentUser);
     }
 
     public AuthService authService() {
@@ -124,6 +128,9 @@ public class AppContext {
         }
         if (type == GrapeIntakeController.class) {
             return new GrapeIntakeController(grapeStockService, grapeVarietyService);
+        }
+        if (type == MinimumController.class) {
+            return new MinimumController(minimumService, grapeVarietyService, bottleStockService);
         }
         throw new IllegalArgumentException("Непознат контролер: " + type.getName());
     }

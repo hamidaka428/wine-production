@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="bg.tuvarna.wine.ui.controller.MinimumController"
+      spacing="10">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Критични минимуми" styleClass="section-title"/>
+    <Label text="Изберете ред, въведете минимум и натиснете Запази" styleClass="subtitle"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Грозде" styleClass="section-title"/>
+            <TableView fx:id="grapeTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="grapeColumn" text="Сорт" prefWidth="180"/>
+                    <TableColumn fx:id="grapeMinColumn" text="Минимум, kg" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="grapeMinField" promptText="Минимум, kg" prefWidth="130"/>
+                <Button text="Запази" onAction="#onSaveGrape"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Бутилки" styleClass="section-title"/>
+            <TableView fx:id="bottleTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="bottleColumn" text="Вид" prefWidth="150"/>
+                    <TableColumn fx:id="bottleMinColumn" text="Минимум, бр." prefWidth="120"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="bottleMinField" promptText="Минимум, бр." prefWidth="130"/>
+                <Button text="Запази" onAction="#onSaveBottle"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="messageLabel" wrapText="true"/>
+</VBox>
