@@ -17,6 +17,12 @@ import bg.tuvarna.wine.dao.ProductionBatchDao;
 import bg.tuvarna.wine.service.GrapeStockService;
 import bg.tuvarna.wine.service.ProductionService;
 import bg.tuvarna.wine.ui.controller.ProductionController;
+import bg.tuvarna.wine.dao.BottleMovementDao;
+import bg.tuvarna.wine.dao.BottleTypeDao;
+import bg.tuvarna.wine.service.BottleStockService;
+import bg.tuvarna.wine.ui.controller.BottleController;
+import bg.tuvarna.wine.ui.controller.GrapeIntakeController;
+import bg.tuvarna.wine.ui.controller.GrapeVarietyController;
 import jakarta.persistence.EntityManagerFactory;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -37,6 +43,8 @@ public class AppContext {
     private final ProductionService productionService;
     private Stage stage;
 
+    private final BottleStockService bottleStockService;
+
     public AppContext(EntityManagerFactory emf) {
         UserDao userDao = new UserDao(emf);
         this.authService = new AuthService(userDao, currentUser);
@@ -45,6 +53,8 @@ public class AppContext {
         this.wineTypeService = new WineTypeService(new WineTypeDao(emf), currentUser);
         this.grapeStockService = new GrapeStockService(new GrapeMovementDao(emf), currentUser);
         this.productionService = new ProductionService(new ProductionBatchDao(emf), grapeStockService, currentUser);
+        this.bottleStockService = new BottleStockService(
+                new BottleTypeDao(emf), new BottleMovementDao(emf), currentUser);
     }
 
     public AuthService authService() {
@@ -105,6 +115,15 @@ public class AppContext {
         }
         if (type == ProductionController.class) {
             return new ProductionController(productionService, wineTypeService);
+        }
+        if (type == BottleController.class) {
+            return new BottleController(bottleStockService);
+        }
+        if (type == GrapeVarietyController.class) {
+            return new GrapeVarietyController(grapeVarietyService);
+        }
+        if (type == GrapeIntakeController.class) {
+            return new GrapeIntakeController(grapeStockService, grapeVarietyService);
         }
         throw new IllegalArgumentException("Непознат контролер: " + type.getName());
     }
