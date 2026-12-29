@@ -1,8 +1,8 @@
 package bg.tuvarna.wine.model;
 
 public enum GrapeCategory {
-    WHITE("Бяло"),
-    RED("Червено");
+    WHITE("Бял"),
+    RED("Черен");
 
     private final String label;
 
